@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satchel: your design taste, in every project</title>
+<meta name="description" content="A free Claude Code plugin. Save a design reel or screenshot once; Satchel works out why you like it and designs from that.">
+<meta property="og:title" content="Satchel"><meta property="og:description" content="Save the designs you love. Claude works out why, and builds from that."><meta property="og:type" content="website">
+<meta name="theme-color" content="#f2543a"><link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+:root{--red:#f2543a;--blue:#2447d6;--pink:#ffb1c6;--yellow:#ffd23e;--cream:#fff4e2;--ink:#22060a;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--red)}body{margin:0;color:var(--ink);font:18px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1,h2{font-size:clamp(40px,5.6vw,84px)}p{margin:0;text-wrap:pretty}a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-999px;z-index:9}.skip:focus{left:12px;top:12px;background:var(--cream);color:var(--ink);padding:12px}
+nav{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;gap:26px;padding:18px max(5vw,20px);font-weight:600}
+nav b{display:flex;align-items:center;gap:10px;margin-right:auto;font:400 26px/1 Gloock,Georgia,serif}nav img{width:34px;height:34px}nav a{padding:10px 0;text-underline-offset:5px}
+/* The story: a tall section whose stage sticks, so ordinary scrolling opens, fills and unfolds the bag */
+#story{height:560svh;position:relative}
+#stage{position:sticky;top:0;height:100svh;min-height:600px;overflow:clip;background:var(--red)}
+.flood{position:absolute;inset:0;clip-path:circle(0)}
+#stage canvas,#plain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#spot{position:absolute;z-index:3;right:3vw;top:13%;bottom:9%;width:50%;cursor:grab;touch-action:pan-y}#spot:active{cursor:grabbing}
+.say{position:absolute;z-index:1;left:max(5vw,20px);top:50%;translate:0 -50%;width:min(42%,620px);opacity:0;visibility:hidden;transition:opacity .28s,visibility 0s .28s}
+.say.on{opacity:1;visibility:visible;transition:opacity .35s .08s}.say p{margin-top:20px;max-width:38ch;font-size:20px}
+.cmd{display:inline-flex;align-items:center;gap:6px;margin-top:28px;background:var(--ink);color:var(--cream);padding:0 6px 0 18px;max-width:100%}
+.cmd code{overflow-x:auto;white-space:nowrap;padding:14px 0;scrollbar-width:none}.cmd button{flex:none;padding:0 16px;font-weight:650;background:var(--yellow);color:var(--ink);min-width:88px}
+code{font:500 15px/1.5 ui-monospace,Consolas,Menlo,monospace}
+.say small{display:block;margin-top:12px;font-size:16px}
+.swap{display:grid;gap:14px;margin-top:26px!important}.swap span{display:block}.swap s{text-decoration-thickness:2px}.swap strong{font:400 clamp(22px,2.2vw,32px)/1.15 Gloock,Georgia,serif}
+.band{padding:clamp(72px,11vw,150px) max(5vw,20px)}.lead{max-width:56ch;margin-top:20px;font-size:20px}
+/* Slides up over the end of the story, where the stage is already this yellow */
+#new{position:relative;z-index:4;margin-top:-40svh;background:linear-gradient(transparent calc(40svh - 2px),var(--yellow) calc(40svh - 2px))}
+#try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(24px,4vw,64px);margin-top:52px;align-items:start}
+#tabs{display:grid;border-top:2px solid}#tabs button{text-align:left;padding:18px 0;border-bottom:2px solid;opacity:.62;transition:opacity .2s}#tabs button:hover,#tabs [aria-selected=true]{opacity:1}
+#tabs b{display:block;font:400 1em/1 Gloock,Georgia,serif;letter-spacing:-.015em;font-size:clamp(24px,2.4vw,34px)}#tabs .why{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1)}#tabs .why span{overflow:hidden}#tabs [aria-selected=true] .why{grid-template-rows:1fr}#tabs .why span::before{content:"";display:block;height:8px}
+#sheet{position:relative;aspect-ratio:1200/750;perspective:1600px;filter:drop-shadow(0 18px 22px #22060a33)}
+#sheet img{width:100%;height:100%;display:block}#strips{position:absolute;inset:0;display:flex}
+#strips i{flex:1;background-size:600% 100%;transform-origin:var(--o) 50%;backface-visibility:hidden}
+#say3{background:var(--cream)}ol{list-style:none;margin:52px 0 0;padding:0;border-top:2px solid}
+ol li{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.5fr) minmax(0,1fr);gap:10px 40px;align-items:baseline;padding:28px 0;border-bottom:2px solid}
+ol h3{font-size:clamp(28px,3vw,44px)}ol q{font:400 clamp(24px,2.7vw,40px)/1.12 Gloock,Georgia,serif;color:var(--blue);quotes:"\201c" "\201d"}
+#get{background:var(--blue);color:#fff}#get .cmd{display:flex;width:fit-content;margin-top:12px}#get .cmd:first-of-type{margin-top:36px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px 48px;margin:64px 0 0}dt{font-weight:700}dd{margin:6px 0 0}
+footer{background:var(--ink);color:var(--cream);display:flex;flex-wrap:wrap;gap:12px 32px;padding:32px max(5vw,20px)}footer p{margin-right:auto}footer a{padding:4px 0}
+@media(max-width:760px){
+ body{font-size:17px}nav{gap:18px;padding-block:12px}
+ .say{width:auto;right:20px;top:82px;translate:none}.say p{margin-top:12px;font-size:17px}.cmd{margin-top:16px}.say small{margin-top:8px;font-size:15px}
+ .swap{gap:8px;margin-top:14px!important}#spot{left:0;right:0;width:auto;top:55%;bottom:3%}
+ #try{grid-template-columns:minmax(0,1fr)}#sheet{order:-1}ol li{grid-template-columns:minmax(0,1fr)}.lead{font-size:18px}code{font-size:14px}}
+@media(max-width:760px) and (max-height:700px){.say h1,.say h2{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<a class="skip" href="#new">Skip the animation</a>
+<nav aria-label="Main"><b><img src="mark.svg" alt="">Satchel</b><a href="#get">Install</a><a href="https://github.com/Anish-Juyal-01/Satchel">GitHub</a></nav>
+<main>
+<section id="story"><div id="stage">
+  <div class="flood" style="background:var(--blue)"></div><div class="flood" style="background:var(--pink)"></div>
+  <img id="plain" src="mark.svg" alt="" hidden style="inset:auto 10vw 20% auto;width:34vw;height:auto"><canvas aria-hidden="true"></canvas><div id="spot"></div>
+  <div class="say on"><h1>Carry your taste into every project.</h1><p>Save the designs you love. Satchel works out why you love them, and Claude builds from that.</p>
+    <div class="cmd"><code>claude plugin marketplace add Anish-Juyal-01/Satchel</code><button type="button">Copy</button></div><small>Free plugin for Claude Code</small></div>
+  <div class="say" style="color:#fff"><h2>Put in what you love.</h2><p>A design reel, a screen recording, a screenshot. Give it to Claude and say what you like about it.</p></div>
+  <div class="say"><h2>It keeps the reason, not the look.</h2><p class="swap"><span><s>Orange, blue and pink</s><br><strong>A few colors own the whole screen</strong></span><span><s>A sheet of folding paper</s><br><strong>You can watch the idea happen</strong></span></p></div>
+</div></section>
+<section class="band" id="new"><h2>Then it makes something new.</h2>
+  <p class="lead">Someone who loved folding paper asked for a page for Rewind, a made-up tool that replays server requests. No paper this time. Satchel offered these three instead.</p>
+  <div id="try"><div id="tabs" role="tablist" aria-label="Three directions" aria-orientation="vertical"></div><div id="sheet" role="tabpanel"><img src="marble.webp" width="1200" height="750" alt=""><div id="strips" aria-hidden="true"></div></div></div></section>
+<section class="band" id="say3"><h2>You just talk to Claude.</h2><ol>
+  <li><h3>Save</h3><q>Save this reel. I love how heavy the dial feels.</q><p>It studies the frames, notes the timing, and keeps your reason with it.</p></li>
+  <li><h3>Design</h3><q>Make a landing page for my bakery.</q><p>You get three directions, each built on something you like. The one you pick teaches it more.</p></li>
+  <li><h3>See</h3><q>Show my satchel.</q><p>A page opens with your taste, the looks you have used, and every save.</p></li></ol></section>
+<section class="band" id="get"><h2>Pack your satchel.</h2>
+  <div class="cmd"><code>claude plugin marketplace add Anish-Juyal-01/Satchel</code><button type="button">Copy</button></div><div class="cmd"><code>claude plugin install satchel@satchel</code><button type="button">Copy</button></div>
+  <dl><div><dt>What you need</dt><dd><a href="https://code.claude.com">Claude Code</a> and <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, which runs the small scripts.</dd></div>
+  <div><dt>It starts full</dt><dd>116 design and motion ideas are already inside, credited to the reels they came from.</dd></div>
+  <div><dt>Your saves are yours</dt><dd>They are plain files on your computer. There is no account and no Satchel server. Claude reads them like any file in your project.</dd></div>
+  <div><dt>When a link fails</dt><dd>Instagram sometimes blocks downloads. A screen recording or a screenshot works too.</dd></div></dl></section>
+</main>
+<footer><p>Satchel</p><a href="https://github.com/Anish-Juyal-01/Satchel">Source on GitHub</a><a href="#story">Back to the top</a></footer>
+<script src="bag.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)'),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>{t=clamp(t);return t*t*(3-2*t)},span=(x,a,b)=>clamp((x-a)/(b-a));
+
+/* Copy buttons */
+for(const b of $$('.cmd button'))b.onclick=async()=>{const c=b.previousElementSibling;try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(c);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1800)};
+
+/* Three directions: the page folds up like a paper fan and opens as the next one */
+const DIR=[['marble','A marble run','You like watching the idea happen. A request falls through a gap, rolls back, and runs again once the piece is swapped.','Landing page in olive green: a wooden marble run carries a request into a box marked 200 OK.'],
+ ['dial','A heavy dial','You like movement with weight. Turn the metal dial and the traffic steps back to the request that failed.','Landing page in deep teal: a huge brushed metal dial beside a readout showing error 500.'],
+ ['bands','Two colors','You like color that commits. Lilac means it worked, dark red means it broke, and nothing else gets a color.','Landing page in lilac and dark red: every request is a band, and the failed one opens wide.']];
+const img=$('#sheet img'),strips=$('#strips');let shown=0,folding=0;
+for(let i=0;i<6;i++){const s=document.createElement('i');s.style.setProperty('--o',i%2?'0%':'100%');s.style.backgroundPosition=i*20+'% 0';strips.append(s)}strips.hidden=true;
+DIR.forEach(([id,name,why],i)=>{const b=document.createElement('button');b.type='button';b.id='t-'+id;b.setAttribute('role','tab');b.setAttribute('aria-controls','sheet');b.innerHTML=`<b>${name}</b><span class="why"><span>${why}</span></span>`;b.onclick=()=>pick(i);$('#tabs').append(b);new Image().src=id+'.webp'});
+const tabs=$$('#tabs button');
+const mark=i=>{tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});$('#sheet').setAttribute('aria-labelledby',tabs[i].id);img.alt=DIR[i][3]};mark(0);
+$('#tabs').onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const i=(shown+d+3)%3;tabs[i].focus();pick(i)};
+async function pick(i){if(i===shown)return;shown=i;mark(i);const src=DIR[i][0]+'.webp',me=++folding;if(still.matches){img.src=src;return}
+  const parts=[...strips.children],go=(from,to,ms,easing)=>Promise.all(parts.map((s,k)=>s.animate([{transform:`rotateY(${(k%2?-1:1)*from}deg)`,filter:`brightness(${1-from/200})`},{transform:`rotateY(${(k%2?-1:1)*to}deg)`,filter:`brightness(${1-to/200})`}],{duration:ms,easing,fill:'both',delay:k*18}).finished));
+  if(strips.hidden)parts.forEach(s=>s.style.backgroundImage=`url(${img.getAttribute('src')})`);strips.hidden=false;img.style.visibility='hidden';
+  await go(0,88,230,'cubic-bezier(.5,0,.8,.4)');if(me!==folding)return;parts.forEach(s=>s.style.backgroundImage=`url(${src})`);img.src=src;
+  await go(88,0,460,'cubic-bezier(.2,.9,.25,1)');if(me!==folding)return;img.style.visibility='';strips.hidden=true}
+
+/* The bag */
+const story=$('#story'),stage=$('#stage'),cv=$('canvas',stage),spot=$('#spot'),says=$$('.say'),floods=$$('.flood');
+let T,ren,scene,cam,bag,cards=[],VW=1,VH=1,at=null,intro=0,clock=0,seen=-1;
+const look={x:0,y:0,tx:0,ty:0};
+const where=()=>clamp(-story.getBoundingClientRect().top/(story.offsetHeight-innerHeight));
+addEventListener('focusin',e=>{if(e.target.closest('.say')&&where()>.08)scrollTo(0,0)});
+let drag=null;
+spot.onpointerdown=e=>{drag=[e.clientX,e.clientY];spot.setPointerCapture(e.pointerId)};
+spot.onpointermove=e=>{if(drag){look.tx+=(e.clientX-drag[0])*.008;look.ty=clamp(look.ty+(e.clientY-drag[1])*.006,-.8,.8);drag=[e.clientX,e.clientY]}};
+spot.onpointerup=spot.onpointercancel=()=>{drag=null;look.tx=look.ty=0};
+const size=()=>{VW=stage.clientWidth;VH=stage.clientHeight;if(!ren)return;ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.setSize(VW,VH,false);cam.aspect=VW/VH;cam.updateProjectionMatrix()};
+
+/* What gets packed: small paper pictures of design ideas, drawn here */
+const art=[
+ (c,w,h)=>{c.fillStyle='#f2543a';c.fillRect(0,0,w,h);c.fillStyle='#fff4e2';c.beginPath();c.moveTo(w*.36,h*.32);c.lineTo(w*.74,h*.5);c.lineTo(w*.36,h*.68);c.fill()},
+ (c,w,h)=>{c.fillStyle='#fff4e2';c.fillRect(0,0,w,h);c.fillStyle='#22060a';c.font=`${h*.5}px Gloock,Georgia,serif`;c.textAlign='center';c.fillText('Aa',w/2,h*.67)},
+ (c,w,h)=>{['#ffb1c6','#22060a','#2447d6','#fff4e2'].forEach((k,i)=>{c.fillStyle=k;c.fillRect(0,h*i/4,w,h/4+1)})},
+ (c,w,h)=>{c.fillStyle='#ffb1c6';c.fillRect(0,0,w,h);c.strokeStyle='#22060a';c.lineWidth=w*.045;c.beginPath();c.moveTo(w*.14,h*.76);c.bezierCurveTo(w*.62,h*.76,w*.3,h*.24,w*.86,h*.24);c.stroke();c.fillStyle='#f2543a';for(const[x,y]of[[.14,.76],[.86,.24]]){c.beginPath();c.arc(w*x,h*y,w*.075,0,7);c.fill()}},
+ (c,w,h)=>{c.fillStyle='#fff4e2';c.fillRect(0,0,w,h);c.fillStyle='#2447d6';c.fillRect(w*.1,h*.08,w*.8,h*.42);c.fillStyle='#22060a';c.fillRect(w*.1,h*.58,w*.62,h*.06);c.fillRect(w*.1,h*.68,w*.46,h*.06);c.fillStyle='#f2543a';c.fillRect(w*.1,h*.81,w*.32,h*.1)}];
+const LAND=[[-.46,.07,.1],[.4,.13,-.08],[-.08,.19,.04],[.5,.26,.07],[-.3,.33,-.07]]; // x, depth, tilt inside the bag
+const load=()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='three.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+async function start(){
+  try{await load();await Promise.race([document.fonts.load('40px Gloock'),new Promise(r=>setTimeout(r,1500))]);T=THREE;ren=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){console.warn(e);ren=null;cv.hidden=true;$('#new').style.background='var(--yellow)';$('#plain').hidden=false;return}
+  ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;scene=new T.Scene();cam=new T.PerspectiveCamera(26,1,.1,60);cam.position.z=10;
+  scene.add(new T.AmbientLight(0xffffff,.66));const sun=new T.DirectionalLight(0xffffff,.46);sun.position.set(-3.5,5,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;sun.shadow.bias=-.0012;Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:20});scene.add(sun);
+  const wall=new T.Mesh(new T.PlaneGeometry(40,40),new T.ShadowMaterial({opacity:.2}));wall.position.z=-1.5;wall.receiveShadow=true;scene.add(wall);
+  bag=makeBag(T,{inside:'#fff4e2',outside:'#ffd23e',strap:'#2447d6',buckle:'#fff4e2'});scene.add(bag.group);
+  cards=art.map(draw=>{const c=document.createElement('canvas');c.width=240;c.height=320;draw(c.getContext('2d'),240,320);const t=new T.CanvasTexture(c);t.anisotropy=4;const g=new T.PlaneGeometry(.66,.88);
+    const o=new T.Group();o.add(new T.Mesh(g,new T.MeshLambertMaterial({map:t})),new T.Mesh(g,new T.MeshLambertMaterial({color:'#fff4e2',side:T.BackSide})));o.children.forEach(m=>{m.castShadow=true;m.material.shadowSide=T.DoubleSide});bag.group.add(o);return o});
+  size();if(still.matches)intro=1}
+const out=t=>{t=clamp(t);const c=1.4;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}; // lands slightly past the end, then settles
+function frame(dt){
+  const goal=where();if(at===null)at=goal;at=still.matches?goal:mix(at,goal,1-Math.exp(-dt*9));if(Math.abs(at-goal)<.0002)at=goal;
+  const r=story.getBoundingClientRect(),away=r.bottom<0;
+  const k=at<.1?0:at<.505?1:at<.73?2:-1;if(k!==seen){seen=k;says.forEach((s,i)=>s.classList.toggle('on',i===k))}
+  const s=spot.getBoundingClientRect(),b=stage.getBoundingClientRect(),X=s.left-b.left+s.width/2,Y=s.top-b.top+s.height/2,far=Math.hypot(Math.max(X,VW-X),Math.max(Y,VH-Y))+40;
+  floods.forEach((f,i)=>{const t=ease(i?span(at,.455,.53):span(at,.08,.19));f.style.clipPath=`circle(${(far*t).toFixed(1)}px at ${X.toFixed(1)}px ${Y.toFixed(1)}px)`});
+  if(!ren||away)return;
+  clock+=dt;if(!still.matches)intro=Math.min(1,intro+dt/2.1);
+  const un=ease(span(at,.72,.82)),fold=(still.matches?1:Math.min(1,intro*1.12)+.05*Math.sin(clamp((intro-.89)/.11)*Math.PI))*(1-un)
+  ,open=ease(span(at,.1,.2))*(1-ease(span(at,.48,.55))),trim=out((intro-.86)/.14)*(1-ease(span(at,.69,.735))),flat=1-clamp(fold),tall=ease(flat*2);
+  bag.set(fold,open,trim);
+  // Each card lines up above the mouth first, then drops straight in, so it never cuts through the paper
+  cards.forEach((c,i)=>{const t=span(at,.19+i*.045,.31+i*.045),q=ease(t/.55),drop=ease((t-.5)/.5),[x,z,tilt]=LAND[i];c.visible=t>0&&un<.02;
+    c.position.set(mix(x*2.4,x,q),mix(mix(3.3,1.5,q),.36+(i%3)*.07-(1-open)*.5,drop),mix(1.5,z,q));c.rotation.set(mix(-.5,0,q),mix((i%2?1:-1)*1.5,0,q),mix(tilt*8,tilt,q))});
+  const m=1-Math.exp(-dt*7);look.x=mix(look.x,look.tx,m);look.y=mix(look.y,look.ty,m);
+  // Turning over, then growing until its yellow back is the next section
+  const flip=ease(span(at,.82,.885)),grow=span(at,.84,.92),live=still.matches?0:(1-flat)*(1-open*.6),think=Math.sin(span(at,.55,.7)*Math.PI*4)*(1-un)*.09;
+  const u=2*10*Math.tan(13*Math.PI/180)/VH,box=Math.min(s.width/2.5,s.height/(mix(2.05,bag.height*1.08,tall)+open*.75))*u,scale=box*(1+13*grow*grow*grow),g=bag.group;
+  g.scale.setScalar(scale);g.rotation.set(mix(.3,0,flat)+open*.14+look.y+live*.04*Math.sin(clock*1.1),mix(-.45,0,flat)+look.x+flip*Math.PI+live*.06*Math.sin(clock*.8),live*.025*Math.sin(clock*1.3)+think);
+  const c=1-grow;g.position.set((X-VW/2)*u*c,((VH/2-Y)*u-bag.middle*box*tall-open*.42*box+live*.05*Math.sin(clock*1.5))*c,0);
+  bag.lines(1-grow*2);
+  // Fully grown, the sheet is the page: plain color takes over, so no crease or edge can show
+  const done=grow===1;cv.style.visibility=done?'hidden':'';floods[1].style.background=done?'var(--yellow)':'var(--pink)';if(!done)ren.render(scene,cam)}
+new ResizeObserver(size).observe(stage);start();
+let last=performance.now();requestAnimationFrame(function loop(t){frame(Math.min((t-last)/1000,.1));last=t;requestAnimationFrame(loop)});
+}
+</script></body></html>

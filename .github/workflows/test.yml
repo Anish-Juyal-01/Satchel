@@ -1,0 +1,25 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run python -m unittest discover tests
+      - name: Save a picture for real
+        run: |
+          export SATCHEL_HOME="$PWD/bag"
+          uv run plugin/skills/satchel/scripts/bag.py
+          uv run plugin/skills/satchel/scripts/watch.py site/marble.webp
+          uv run plugin/skills/satchel/scripts/bag.py add bag/cache/marble-* "a marble run"
+          test -f bag/frames/S1.jpg

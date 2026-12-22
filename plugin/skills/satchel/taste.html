@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your satchel</title>
+<!-- No outside files: this page shows private saves and must work offline. -->
+<style>
+:root{--hide:#a9541f;--hide-dark:#7c3a12;--thread:#f3d9a6;--brass:#d9a62e;--lining:#f1f4f9;--stripe:#d5deec;--ink:#1b1a24;--soft:#4c4b5c;--mark:#23406f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",sans-serif;background:repeating-linear-gradient(90deg,var(--lining) 0 22px,var(--stripe) 22px 24px,var(--lining) 24px 28px,var(--stripe) 28px 30px)}
+h1,h2,h3,.big{font-family:Rockwell,"Rockwell Nova","Roboto Slab","Noto Serif",Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+main,.in{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+header{position:relative;background:var(--hide);color:#fff;padding:clamp(36px,6vw,72px) 0 64px;border-radius:0 0 48px 48px;box-shadow:0 3px 0 var(--hide-dark),0 14px 24px #1b1a2438}
+header::after,#flap::after{content:"";position:absolute;inset:0 12px 12px;border:2px dashed var(--thread);border-top:0;border-radius:0 0 38px 38px;pointer-events:none}
+h1{font-size:clamp(36px,6vw,68px)}header p{margin:12px 0 0;max-width:52ch}
+#flap{position:fixed;inset:0;z-index:9;background:var(--hide);border-radius:0 0 48px 48px;box-shadow:0 14px 24px #1b1a2466;animation:lift .8s .55s cubic-bezier(.7,0,.2,1) forwards}
+#strap{position:absolute;left:50%;bottom:56px;width:84px;height:210px;margin-left:-42px;background:var(--hide-dark);border-radius:8px 8px 42px 42px;transform-origin:50% 0;animation:undo .45s .1s cubic-bezier(.3,0,.2,1) forwards}
+#strap::before{content:"";position:absolute;left:-14px;right:-14px;top:92px;height:64px;border:10px solid var(--brass);border-radius:12px}
+@keyframes undo{to{transform:perspective(500px) rotateX(70deg)}}@keyframes lift{to{transform:translateY(-106%);visibility:hidden}}
+section{padding:56px 0 0}h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:20px}
+.sheet{background:#fff;border-radius:6px;box-shadow:0 1px 2px #1b1a2433,0 8px 18px #1b1a241f}
+#quality{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;list-style:none;margin:0;padding:0}
+#quality li{padding:24px}#quality h3{font-size:24px;margin-bottom:10px}#quality p{margin:0;color:var(--soft);font-size:16px}
+#quality small{display:block;margin-top:14px;font-size:14px;color:var(--mark);font-weight:600}
+.wide{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:14px 20px;border-top:1px solid var(--stripe)}th{border:0;font-size:14px;color:var(--soft)}td:first-child{font-weight:650}
+#log{padding:8px 24px 20px}#log h3{font-size:19px;margin:18px 0 6px}#log ul{margin:0;padding-left:20px}
+#tools{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;padding:12px 0;margin-bottom:8px;background:var(--lining)}
+input,button{font:inherit;min-height:44px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;color:inherit;padding:0 14px}
+input{flex:1 1 240px}button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.group{padding-top:28px}.group h3{font-size:22px;margin-bottom:12px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;align-items:start}
+details{overflow:hidden}details[open]{grid-column:1/-1}summary{cursor:pointer;padding:16px 18px;list-style:none;min-height:44px}summary::-webkit-details-marker{display:none}
+summary b{display:block;font-size:18px}summary span{color:var(--soft);font-size:16px}summary i{float:right;font-style:normal;font-size:13px;font-weight:650;background:var(--brass);border-radius:4px;padding:2px 8px;margin-left:10px}
+summary img{display:block;width:100%;height:150px;object-fit:cover;object-position:0 0;border-radius:4px;margin-bottom:12px}
+details[open] summary img{display:none}
+.body{padding:0 18px 20px;max-width:78ch}.body img{width:100%;border-radius:4px}.body dt{font-weight:650;margin-top:12px}.body dd{margin:0}.body a{color:var(--mark);display:inline-block;padding:6px 0;overflow-wrap:anywhere}
+code{font:.92em ui-monospace,Consolas,monospace;background:var(--lining);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.none{padding:24px}footer{padding:56px 0 40px;color:var(--soft);font-size:15px}
+@media(max-width:600px){header,#flap{border-radius:0 0 30px 30px}header .in{padding-inline:32px}header::after,#flap::after{border-radius:0 0 20px 20px}#tools input{flex-basis:100%}th,td{padding:12px}table{font-size:15px;min-width:560px}}
+@media(prefers-reduced-motion:reduce){#flap{display:none}}
+</style></head><body>
+<div id="flap" aria-hidden="true"><div id="strap"></div></div>
+<header><div class="in"><h1>Your satchel</h1><p id="sum"></p></div></header>
+<main>
+<section><h2>Why you like what you like</h2><ul id="quality"></ul></section>
+<section id="looks" hidden><h2>Looks you have already used</h2><div class="sheet wide" tabindex="0" role="region" aria-label="Looks already used"><table><thead><tr><th>Project<th>Colors<th>Main object<th>Movement</thead><tbody></tbody></table></div></section>
+<section id="picks" hidden><h2>What you picked</h2><div class="sheet" id="log"></div></section>
+<section><h2>Everything inside</h2><div id="tools"><input id="q" type="search" placeholder="Search ideas" aria-label="Search ideas"><button id="all" aria-pressed="true">All</button><button id="mine" aria-pressed="false">Only mine</button></div><p id="count" role="status"></p><div id="list"></div></section>
+<footer>This page is a file on your computer. Nothing here is uploaded. Ask Claude to refresh it after you save something new.</footer>
+</main>
+<script>
+{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)rich(n,text);if(cls)n.className=cls;return n};
+// Saved text may come from strangers' captions, so it is only ever added as text, never as HTML.
+function rich(n,text){text.split(/(`[^`]+`|\*\*[^*]+\*\*)/).forEach(p=>{if(/^`.+`$/.test(p)){const c=document.createElement('code');c.textContent=p.slice(1,-1);n.append(c)}else if(/^\*\*.+\*\*$/.test(p)){const b=document.createElement('strong');b.textContent=p.slice(2,-2);n.append(b)}else n.append(p)})}
+const flap=$('flap');flap.addEventListener('animationend',e=>{if(e.animationName==='lift')flap.remove()});
+try{if(sessionStorage.opened)flap.remove();sessionStorage.opened=1}catch{}
+const {qualities,looks,log}=D.taste,own=D.entries.filter(e=>e.mine).length;
+$('sum').textContent=`${D.entries.length} design ideas, ${own?own+' saved by you':'none saved by you yet'}.`;
+for(const [name,rest] of qualities){const li=el('li','','sheet'),known=/\(stated/.test(rest);li.append(el('h3',name.replace(/\.$/,'')),el('p',rest.replace(/\s*\((guess|stated)[^)]*\)/,'')),el('small',known?'You said this':'A guess from what you picked'));$('quality').append(li)}
+if(!qualities.length){const li=el('li','','sheet');li.append(el('h3','Nothing learned yet'),el('p','Ask Claude to design something. Each time you pick a direction, the reason goes here.'));$('quality').append(li)}
+if(looks.length){$('looks').hidden=false;for(const r of looks){const tr=el('tr');r.forEach(c=>tr.append(el('td',c)));document.querySelector('tbody').append(tr)}}
+if(log.length){$('picks').hidden=false;for(const l of log){const ul=el('ul');l.lines.forEach(t=>ul.append(el('li',t)));$('log').append(el('h3',l.when),ul)}}
+function item(e){const d=el('details','','sheet'),s=el('summary'),b=el('div','','body'),dl=el('dl');
+  if(e.mine)s.append(el('i','Mine'));
+  if(e.frames[0]){const im=el('img');im.src=e.frames[0];im.alt='';im.loading='lazy';s.append(im)}
+  s.append(el('b',e.name),el('span',e.what));if(e.fits)dl.append(el('dt','Good for'),el('dd',e.fits));
+  for(const [k,v] of e.notes)dl.append(el('dt',k),el('dd',v));b.append(dl);
+  for(const f of e.frames){const im=el('img');im.src=f;im.alt='Frames from '+e.name;im.loading='lazy';b.append(im)}
+  for(const id of e.sources){const x=D.sources[id],label=`${x.what}${x.author?', by '+x.author:''}`;if(/^https?:\/\//.test(x.link)){const a=el('a',label);a.href=x.link;a.rel='noreferrer';b.append(a,el('br'))}else b.append(el('p',label))}
+  d.append(s,b);return d}
+let onlyMine=false;
+function draw(){const words=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const hit=D.entries.filter(e=>(!onlyMine||e.mine)&&words.every(w=>JSON.stringify([e.name,e.what,e.fits,e.notes]).toLowerCase().includes(w)));
+  $('list').replaceChildren();$('count').textContent=`${hit.length} ${hit.length===1?'idea':'ideas'}`;
+  const groups=new Map();const put=(k,e)=>groups.set(k,[...(groups.get(k)||[]),e]);
+  hit.filter(e=>e.mine).forEach(e=>put('Saved by you',e));hit.filter(e=>!e.mine).forEach(e=>put(D.titles[e.group],e));
+  for(const [g,es] of groups){const box=el('div','','group'),grid=el('div','','items');box.append(el('h3',g),grid);es.forEach(e=>grid.append(item(e)));$('list').append(box)}
+  if(!hit.length)$('list').append(el('p',onlyMine&&!own?'You have not saved anything yet. Paste a design reel or a screenshot to Claude and say "save this".':'Nothing matches. Try a simpler word, such as "button" or "text".','sheet none'))}
+$('q').oninput=draw;
+for(const [id,v] of [['all',false],['mine',true]])$(id).onclick=()=>{onlyMine=v;$('all').setAttribute('aria-pressed',!v);$('mine').setAttribute('aria-pressed',v);draw()};
+draw();
+}
+</script></body></html>
