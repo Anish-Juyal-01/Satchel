@@ -7,7 +7,8 @@ Keep page changes short; people came for the next page. Build notes are mine unl
 - **Timing:** about 550ms from the bottom edge up, caption just after (seen)
 - **Why:** gives a real entrance where a fade only appears. The best default upgrade in this library.
 - **Build:** `clip-path: inset(100% 0 0 0)` to `inset(0)`, with a strong ease-out.
-- **Source:** R14, R7
+- **For text:** each line rises from behind an invisible edge: a wrapper with `overflow: clip` and the line moving from `translateY(100%)`. Seen in three of the ten menus in R17.
+- **Source:** R14, R7, R17
 
 ## Pixel wipe
 > Squares fill the screen in a ragged wave, then clear to the next scene; tech, games, racing

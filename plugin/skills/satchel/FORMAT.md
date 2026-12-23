@@ -17,6 +17,6 @@ Related ideas share one file in `~/.satchel/entries/`. Each idea is a `##` secti
 
 The `>` line is required: what it is; when it fits. So is **Source**. Leave out other lines that add nothing.
 
-File names are the category: rules, micro, transitions, type, scroll, cursor, galleries, testimonials, worlds, video, or a new one. A new file starts with a `# Title` line.
+File names are the category: rules, micro, navigation, transitions, type, scroll, cursor, galleries, testimonials, worlds, video, or a new one. A new file starts with a `# Title` line.
 
 To improve an idea from the starter library, write a full entry with the same name in `~/.satchel/entries/`. Yours replaces the starter one, and updates never touch it.

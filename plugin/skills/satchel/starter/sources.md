@@ -20,6 +20,7 @@ Entries cite these by number.
 | R14 | https://www.instagram.com/p/DgOXXIOtR2O/ | David Feldman | 9 UX tips (the 10th is held back) |
 | R15 | https://www.instagram.com/p/DhD7SFdxZvw/ | Charles Liu | 10 website effects |
 | R16 | https://www.instagram.com/p/DhEPs_5RFgJ/ | Kopp | 7 testimonial sections |
+| R17 | https://www.instagram.com/reels/DhRTV57ATUN/ | Li (li.on.ai) | 10 site menus |
 
 ## Live sites to open
 
@@ -31,4 +32,4 @@ Addresses given in a caption or readable on screen. Not visited yet.
 - R11: getlayers.ai/layer/ + vesper (particles), seed (wind), longplay (grass), codescan (pixel wipe), stride-nine (motion blur), marcus-vane (displacement), kimi (stacking), dantora (horizontal), ridgeline (text fill)
 - R15: warhol-arts.webflow.io, a-chen.webflow.io, hrse.framer.website, super-takeaways-242161.framer.app (elastic text), mondragon.framer.website (hover index), titarvl.framer.website
 
-Named on screen, address not shown: Lando Norris, Bruno Simon, Santioni Spirits (spelling unsure), True Staging, Crosswire, Trevor Noah, Unseen Studio, monopo london, Casa di Solare (R1); Shopify Editions Spring '26 (R6).
+Named on screen, address not shown: Lando Norris, Bruno Simon, Santioni Spirits (spelling unsure), True Staging, Crosswire, Trevor Noah, Unseen Studio, monopo london, Casa di Solare (R1); Shopify Editions Spring '26 (R6); Primeasia, Sunday, Joby, Inversa, Brunello Cucinelli, Exo Ape, Realevate, Cominvi (R17, which leaves its bottom bar app and AI photo site unnamed).

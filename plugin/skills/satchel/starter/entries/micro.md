@@ -47,7 +47,8 @@ Buttons, lists, feedback. Timings are read off demo recordings at 20 frames a se
 > Menu grows out of the button that opened it; dropdowns, popovers, context menus
 - **Timing:** about 250ms to open, items fading in from the top (seen)
 - **Build:** `transform-origin` at the trigger's corner, scale from about 0.9 plus a fade. Close faster than it opens.
-- **Source:** R12, R5
+- **Bigger version:** a whole site menu growing from its button. See Morphing menu panel and Quiet side drawer.
+- **Source:** R12, R5, R17
 
 ## Search expand
 > Search icon unrolls into the full field; headers, toolbars
@@ -149,8 +150,8 @@ Buttons, lists, feedback. Timings are read off demo recordings at 20 frames a se
 
 ## Stagger
 > Items appear one after another; grids, lists, menus
-- **Timing:** 30-60ms apart, and cap the total near 400ms (guess)
-- **Source:** R5
+- **Timing:** 35-70ms apart in eight different menus, with the longer gap in the bigger, slower ones (seen, R17). Cap the total near 400ms (guess)
+- **Source:** R5, R17
 
 ## App patterns to reach for
 > Standard controls people already know; app screens, before inventing anything
@@ -160,7 +161,7 @@ Buttons, lists, feedback. Timings are read off demo recordings at 20 frames a se
 - **Bottom sheet:** mobile menus and quick details, within thumb reach.
 - **Floating action button:** one main mobile action.
 - **Pull to refresh:** feeds. **Badge:** unread counts. **Breadcrumbs:** deep hierarchies.
-- **Hamburger menu:** hides navigation, so use it only when the items truly do not fit.
+- **Hamburger menu:** hides navigation, so use it only when the items truly do not fit. Ways to open one are in navigation.md.
 - **Infinite scroll:** browsing only. It buries the footer and loses people's place.
 - **Truncation:** keep the full text reachable. **Above the fold:** purpose and main action visible without scrolling.
 - **Source:** R8, R5 (advice is mine)

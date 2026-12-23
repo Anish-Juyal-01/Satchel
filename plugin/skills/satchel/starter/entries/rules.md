@@ -46,7 +46,7 @@ Principles that hold in every design. Check these before adding any effect.
 - **Timing:** about 300ms, dialog and dimming together (seen)
 - **Build:** backdrop with a dark tint and a light blur. The demo also darkens the cards behind.
 - **Avoid when:** the user needs to read what is behind it.
-- **Source:** R14
+- **Source:** R14, R17
 
 ## Concentric corners
 > Nested panels share the same corner curve; cards with images, buttons in bars
@@ -123,4 +123,6 @@ Principles that hold in every design. Check these before adding any effect.
 - **Odometer vs frequency:** roll numbers that change rarely. For live numbers, use tabular digits and no roll.
 - **Two effects on the cursor:** choose one. Magnetic button plus trail plus reveal reads as noise.
 - **Infinite canvas vs finding things:** always add a normal list or index next to it.
+- **Hidden menu vs finding things:** on a wide screen with about 5 links or fewer, show the links. Hide them behind a button when the page is a story, a portfolio or one big picture, or when they do not fit. Most menus in R17 hide only 4 or 5 links, which suits a showpiece and costs a shop.
+- **Dramatic menu vs hero effect:** Layered drawer, Diagonal menu and Page drop each count as the one big moment. With a strong hero, use Top bar menu or Quiet side drawer.
 - **Source:** my judgment, from comparing the reels
