@@ -18,7 +18,8 @@ Principles that hold in every design. Check these before adding any effect.
 > Tie the effect to what the product is; choosing between effects
 - **Why:** the good examples say something: an architect's blueprint wipes to the finished house, a watch explodes into its parts, a juice brand's page falls like fruit.
 - **Do:** finish the sentence "this effect shows that the product ...". If you can't, choose another.
-- **Source:** R3, R1 (my reading of the examples)
+- **Best test:** can the headline name the effect? "Look at me" with eyes that follow, "Pour me another" with a page that fills, "Bring a torch" in the dark.
+- **Source:** R3, R1, R25, R29 (my reading of the examples)
 
 ## Respond within 400ms
 > Something visible must happen within 400ms (Doherty threshold); every action
@@ -71,13 +72,15 @@ Principles that hold in every design. Check these before adding any effect.
 ## Tabular numbers
 > Digits share one width so changing numbers don't jitter; timers, prices, tables, stats
 - **Build:** `font-variant-numeric: tabular-nums`
-- **Source:** R5, R10
+- **Codes and keys:** add `slashed-zero`, so nobody mixes up 0 and O.
+- **Source:** R5, R10, R27
 
 ## Fine type details
 > Small type fixes that separate polished from generic; headlines, quotes, posters
 - **Do:** tighten tracking on large headlines; fix kerning on logos and big words; more leading for longer lines; `text-wrap: balance` for headings and `pretty` for paragraphs to avoid widows; hang quote marks outside the text edge.
 - **Also:** x-height decides how large a font feels, so compare fonts by x-height and not point size. Ink traps are notches cut into letters for tiny print; at large sizes they become a style choice.
-- **Source:** R5, R8
+- **Small text:** regular weight or heavier. Thin strokes vanish below about 18px (the number is mine).
+- **Source:** R5, R8, R27
 
 ## OKLCH color
 > Build palettes in OKLCH so equal lightness looks equal; color systems, charts, tags
@@ -113,6 +116,63 @@ Principles that hold in every design. Check these before adding any effect.
 - **Example:** a huge "Yes, continue" over a nearly invisible "no thanks". Give both choices a fair look.
 - **Source:** R8
 
+## Fewer alignment lines
+> Things share as few left edges as possible; cards, forms, any block that looks slightly off
+- **Why:** one stray edge is usually what "looks off" when nobody can say why.
+- **Do:** draw a line down every left edge. Icon, title, list and button should land on one or two.
+- **Source:** R27
+
+## Highlights stick out
+> A highlighted row grows outward so its text stays in line with the others; sidebars, menus, tables
+- **Build:** give the row padding and the same amount of negative margin.
+- **Source:** R27
+
+## One family of color
+> Greys, borders, shadows and even success and error colors lean toward the page's own hue; every palette
+- **Why:** blue-grey text on a warm page is one of the clearest signs of an unfinished design.
+- **Do:** tint neutrals with the brand hue. On a colored background, make the shadow a darker version of that color, because grey looks dirty there. Keep green for good and red for bad, and shift their shade until they belong.
+- **Build:** `oklch(0.45 0.02 <brand hue>)` for text greys, and the same hue, darker and see-through, for shadows (values are mine).
+- **Source:** R27
+
+## Eased gradients
+> A fade that slows down at its end leaves no visible line; text over photos, scroll edges
+- **Build:** several stops that follow a curve, for example 0.7 at 0%, 0.52 at 25%, 0.26 at 50%, 0.07 at 75%, 0 at 100%. Two stops leave a hard line where the fade ends.
+- **Source:** R27 (the numbers are mine)
+
+## Fade as a group
+> Overlapping things fade together, not one by one; avatar stacks, layered cards, icons
+- **Why:** if each one fades, you see them through each other.
+- **Build:** put `opacity` on the parent.
+- **Source:** R27
+
+## Keep the focus ring
+> Keyboard users can always see where they are; every form, link and button
+- **Build:** style `:focus-visible` to match the design. Never `outline: none` without a replacement.
+- **Source:** R27
+
+## Never color alone
+> Say it in words or a symbol as well; errors, overdue bills, status dots, charts
+- **Do:** "Past due" with a warning sign and a strong "Pay now", not only a red date.
+- **Source:** R27
+
+## Fits the phone
+> Nothing scrolls sideways, buttons stay on one line, the first screen does not jump; every page
+- **Do:** break long links and words with `overflow-wrap: anywhere`. Shorten a button's label before letting it wrap.
+- **Build:** `100svh` for full-screen sections. `100dvh` changes size when the address bar hides, so the page jumps.
+- **Source:** R27
+
+## Link preview
+> The page has a real title, description, icon and picture for search and chats; every public page, before launch
+- **Do:** never ship the starter's own title. The preview is the first design most people see.
+- **Build:** `title`, `meta description`, a favicon, and `og:image` at 1200 by 630.
+- **Source:** R27 (the size is mine)
+
+## Smooth or not at all
+> An effect that stutters is worse than none; anything animated
+- **Do:** aim for 60 frames a second on an ordinary laptop, also with graphics acceleration off. The reel says 24 is enough. That is a film number, and on a screen you control it already feels broken.
+- **Build:** animate `transform` and `opacity`. If it still drops frames, show the still version.
+- **Source:** R27 (the correction is mine)
+
 ## Known conflicts
 > Pairs in this library that fight each other, with the default winner; read for every design
 - **Any cursor effect vs phones:** there is no cursor. Give touch its own version (tap, scroll or slow autoplay) or drop it. Never hide content behind hover.
@@ -125,4 +185,9 @@ Principles that hold in every design. Check these before adding any effect.
 - **Infinite canvas vs finding things:** always add a normal list or index next to it.
 - **Hidden menu vs finding things:** on a wide screen with about 5 links or fewer, show the links. Hide them behind a button when the page is a story, a portfolio or one big picture, or when they do not fit. Most menus in R17 hide only 4 or 5 links, which suits a showpiece and costs a shop.
 - **Dramatic menu vs hero effect:** Layered drawer, Diagonal menu and Page drop each count as the one big moment. With a strong hero, use Top bar menu or Quiet side drawer.
+- **Big opening vs big footer:** both can stay, because they are never on screen together. Let the footer finish what the opening started (same object, same words) or keep it quiet.
+- **Opening show vs waiting:** play it once per visit, let the headline arrive before it ends, and keep the whole thing under about 1.5 seconds. A click or a scroll skips it.
+- **Page as a place vs finding things:** desks, books, rooms and panes are slow to search. Always add a plain list of what is inside.
+- **Bending text vs reading:** water, glass and cloth may bend the headline only while it is touched. At rest it is flat and sharp.
+- **Named style vs own look:** a style from styles.md gives structure. If the page could be swapped with any other site in that style, the product is missing from it.
 - **Source:** my judgment, from comparing the reels

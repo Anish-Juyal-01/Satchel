@@ -19,7 +19,7 @@ from pathlib import Path
 SKILL = Path(__file__).resolve().parent.parent
 STARTER = SKILL / "starter"
 HOME = Path(os.environ.get("SATCHEL_HOME", Path.home() / ".satchel"))
-ORDER = ["rules", "micro", "navigation", "transitions", "type", "scroll", "cursor", "galleries", "testimonials", "worlds", "video"]
+ORDER = ["rules", "styles", "micro", "navigation", "footers", "transitions", "type", "scroll", "cursor", "galleries", "testimonials", "worlds", "video"]
 
 
 def ensure_home():

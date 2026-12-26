@@ -7,7 +7,8 @@ The heaviest effects here. They need WebGL, real optimization, and a still-image
 - **Seen as:** a statue of 90,000 dots ("Nothing is set in stone"); an orb turning into DNA and then a galaxy; a logo built from a cloud; a portfolio in grey dots on white.
 - **Why it can fail:** glowing particle orbs on black are now the standard AI-startup look. The statue and the pale grey version stand out because of what they depict.
 - **Build:** points sampled from a mesh or image and moved in the vertex shader. Morph by mixing between two position sets.
-- **Source:** R1, R3, R9, R11, R15, R7
+- **Fresher uses:** a horse made of white dots over a blurred golden field, and a flower built from lines of characters with one real green bloom at its heart ("Every flower is a signal"). Dots mixed with a photo look new again.
+- **Source:** R1, R3, R9, R11, R15, R7, R26
 
 ## Particle forest
 > A whole landscape made of interactive dots; seasonal launches, product showcases
@@ -45,7 +46,8 @@ The heaviest effects here. They need WebGL, real optimization, and a still-image
 ## Hyperspace tunnel
 > Fly down a tunnel of photos to warp speed; intros, photo apps, year in review
 - **Avoid when:** motion sickness is a concern, which is always. Keep it brief and honor reduced motion.
-- **Source:** R3, R9, R7 (zoom through)
+- **Calm version:** a corridor of thin white lines with a few pictures on its walls (Coral Memory). Slow, so it is easier on the stomach.
+- **Source:** R3, R9, R7, R26 (zoom through)
 
 ## Endless panels
 > New panels build themselves forever as you fly through; experimental and data art

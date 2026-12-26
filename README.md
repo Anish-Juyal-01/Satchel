@@ -23,7 +23,7 @@ Just talk to Claude:
 - **Design:** "Make a landing page for my bakery." You get three different directions, each built on something you like. Pick one, and Satchel learns from the choice.
 - **See:** "Show my satchel" opens a page with your taste, the looks you have used, and every save.
 
-It starts with 126 design and motion ideas, credited to the reels they came from.
+It starts with 179 design and motion ideas, credited to the reels they came from.
 
 ## Good to know
 

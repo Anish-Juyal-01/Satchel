@@ -80,3 +80,27 @@ Tie progress to normal scrolling (`animation-timeline: scroll()` or ScrollTrigge
 ## Pixel storm
 > A ball of images bursts apart on scroll, then pulls back together; agencies with lots of work to show
 - **Source:** R15
+
+## Widening window
+> A small picture in the middle opens up on scroll until it fills the screen; places, restaurants, property, documentary stories
+- **Seen as:** Sons & Daughters: only a door at first, then a yellow restaurant sign, then a man walking past, then the whole street. The lines above and below fade as it grows, and the next section follows.
+- **The trick:** the reel calls it scaling up, but the picture hardly grows. The frame widens around it, so each bit of scroll shows something new. Plain scaling shows nothing new.
+- **Why:** quiet page, one photo, a real story. Almost free to build.
+- **Build:** a tall wrapper with `view-timeline: --open`, a sticky full-size photo inside, and `clip-path: inset(40%)` to `inset(0)` with `animation-timeline: --open; animation-range: contain`. A plain `view()` on the photo itself never opens fully (tested). Without support, show the full photo.
+- **Choose the photo:** it needs something worth finding in the center and again at the edges.
+- **Source:** R18
+
+## Pour scroll
+> The page fills with the product as you scroll; drinks, sauces, paint, bath
+- **Seen as:** a hibiscus drink: "Pour me another". A pink stream comes down, ice cubes float up, and the liquid rises past the headline to a line marked with the recipe, Spritz 3:2:1.
+- **Why:** filling a glass is something everyone already knows how to read, so scrolling back means pouring out.
+- **Different from Color flood:** it rises with the scroll and ends as a useful drawing.
+- **Build:** a wavy-topped shape moved up by scroll with the ice as cutouts. Text changes color where the liquid covers it: two copies, one clipped to the liquid and hidden from screen readers.
+- **Source:** R25
+
+## Sunset scroll
+> Scrolling moves the clock, and the sky, light and words change with it; hotels, restaurants, outdoor places, sleep
+- **Seen as:** a cliff hotel: "Stay for the last light" in orange, then "Then stay for the stars" as lamps come on along the path, with the time shown above the headline.
+- **Why:** gives a reason to keep scrolling and sells the evening, not the building.
+- **Build:** 3-4 lined-up pictures of one view, cross-faded by scroll. Much cheaper than a live sky.
+- **Source:** R25

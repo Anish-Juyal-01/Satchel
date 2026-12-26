@@ -46,3 +46,44 @@ Keep page changes short; people came for the next page. Build notes are mine unl
 - **Pop-in:** bounces into view. **Overshoot:** goes slightly past, then settles. **Burst:** lines shoot out on arrival. **Flip:** turns like a card. **Glitch:** breaks up briefly. **Impact shake:** the frame shakes on landing. **Motion trail:** fading copies follow. **Liquid motion:** shapes merge like drops.
 - **On websites:** use overshoot freely on small things. Keep glitch and shake for video or games.
 - **Source:** R7
+
+## Blinds
+> The next photo arrives in thin strips, like blinds turning; travel, destinations, large photo sliders
+- **Seen as:** Elementis: Asia to the Americas, full screen, with numbered thumbnails at the bottom right.
+- **Timing:** about 650ms, starting at the bottom edge, about 30 strips. The old title leaves upward first and the new one rises letter by letter, all settled by about 800ms (seen)
+- **Why:** both photos stay readable the whole way through, and a slow zoom inside each photo makes it feel like film.
+- **Build:** cut the new photo into strips that each open with `clip-path` from their lower edge, a few milliseconds apart from bottom to top. Do not use `scaleY`, which squashes the photo.
+- **Avoid when:** it plays by itself every few seconds. Let people choose with the thumbnails.
+- **Source:** R18
+
+## Curved reveal
+> The first picture rolls down over the page with a soft curved edge; opening screens, textiles, leather, craft
+- **Seen as:** Primeasia, a tannery: two dots swirl and land as the dots of the logo, then a dark leather picture falls in like a hide, a bit stretched, and flattens out. The headline comes after.
+- **Timing:** about 600ms to cover most of the screen, another 500ms for the last corner to settle, then the headline over about 450ms (seen)
+- **Why:** the curve is what makes it feel like material. A straight edge would be an ordinary wipe.
+- **Build:** `clip-path: path()` with the same number of points at start and end, so it can animate. It counts in pixels, so write it from the element's size. Skip the stretched picture; the curve does most of the work.
+- **Avoid when:** it plays on every page. Once per visit.
+- **Source:** R18
+
+## Glass shatter
+> The screen cracks from the click and the pieces fall away; juices, games, launches, bold offers
+- **Seen as:** a juice brand's photo bursting into shards, with a whole fruit rolling out.
+- **Why:** the most violent change in the library. The fruit coming out gives it a reason.
+- **Build:** cut the picture into 40-80 triangles around the click point and throw them with rotation, on a canvas (amounts are a guess).
+- **Avoid when:** the brand is calm, or it could look like an error on a page where people pay.
+- **Source:** R25, R21
+
+## Torn paper
+> The picture rips across and shows another one underneath; music, street fashion, zines, two sides of a person
+- **Seen as:** Ruckus: a man in a racing jacket is torn open across the middle, and a red and blue mechanical butterfly shows through.
+- **Timing:** about 200ms to tear most of the way (seen)
+- **Build:** two pictures and a mask with a rough edge. The white paper rim along the tear is what sells it.
+- **Source:** R26
+
+## Ring burst intro
+> A ring of light tightens, bursts into dust, and the dust settles as the hero; software, data, infrastructure
+- **Seen as:** Antimetal: a thin dotted ring shrinks to a point, explodes, and the pieces become the globe and orbits behind "Handle everything that happens after you deploy".
+- **Timing:** about 900ms from burst to settled. The headline is already arriving about 450ms in (seen)
+- **Why:** the loading moment and the hero are one thing, and the text does not wait for the show to end.
+- **Build:** the points from Particle shape in worlds.md, with a ring as the first shape.
+- **Source:** R18

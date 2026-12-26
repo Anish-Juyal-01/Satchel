@@ -29,7 +29,7 @@ class Bag(unittest.TestCase):
     def test_new_user_starts_full_and_without_anyones_taste(self):
         run = self.bag()
         self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertIn("126 ideas, 0 of them yours", run.stdout)
+        self.assertIn("179 ideas, 0 of them yours", run.stdout)
         self.assertEqual(self.data()[1]["taste"], {"qualities": [], "looks": [], "log": []})
 
     def test_running_again_keeps_the_users_files(self):
@@ -55,7 +55,7 @@ class Bag(unittest.TestCase):
         self.bag("add", self.look("a", source="https://x.test/1"), "one")
         (self.home / "entries/transitions.md").write_text(
             "# Mine\n\n## Mask reveal\n> </script><script>alert(1)</script>; always\n- **Source:** S1\n", encoding="utf-8")
-        self.assertIn("126 ideas, 1 of them yours", self.bag().stdout)
+        self.assertIn("179 ideas, 1 of them yours", self.bag().stdout)
         page, data = self.data()
         self.assertNotIn("<script>alert", page)
         entry = [e for e in data["entries"] if e["name"] == "Mask reveal"]
@@ -68,7 +68,7 @@ class Bag(unittest.TestCase):
         self.assertEqual(run.returncode, 1)
         self.assertIn("'Half' needs", run.stderr)
         self.assertIn("unknown S9", run.stderr)
-        self.assertEqual(len(self.data()[1]["entries"]), 127)
+        self.assertEqual(len(self.data()[1]["entries"]), 180)
 
 
 if __name__ == "__main__":
